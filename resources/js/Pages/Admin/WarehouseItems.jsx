@@ -30,6 +30,7 @@ import {
     Ellipsis,
     Pencil,
     Trash2,
+    FileText,
 } from "lucide-react";
 import {
     Dialog,
@@ -339,6 +340,7 @@ export default function WarehouseItems({ items = [] }) {
                                 <TableHead>Part Number</TableHead>
                                 <TableHead>Brand</TableHead>
                                 <TableHead>Stock</TableHead>
+                                <TableHead>Location</TableHead>
                                 <TableHead className="pr-5 text-right">
                                     Actions
                                 </TableHead>
@@ -384,6 +386,12 @@ export default function WarehouseItems({ items = [] }) {
                                             </span>
                                         </TableCell>
 
+                                        <TableCell>
+                                            <span className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs font-medium">
+                                                {item.location_id}
+                                            </span>
+                                        </TableCell>
+
                                         <TableCell className="pr-5 text-right">
                                             <DropdownMenu>
                                                 <DropdownMenuTrigger asChild>
@@ -400,6 +408,11 @@ export default function WarehouseItems({ items = [] }) {
                                                     align="end"
                                                     className="w-40"
                                                 >
+
+                                                    <DropdownMenuItem>
+                                                        <FileText className="mr-2 h-4 w-4" />
+                                                        Detail
+                                                    </DropdownMenuItem>
                                                     <DropdownMenuItem>
                                                         <Pencil className="mr-2 h-4 w-4" />
                                                         Edit

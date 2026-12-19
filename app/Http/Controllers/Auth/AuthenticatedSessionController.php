@@ -35,11 +35,10 @@ class AuthenticatedSessionController extends Controller
 
     $user = auth()->user();
 
-    return match ($user->role) {
-        'admin' => redirect()->route('admin.dashboard'),
+    return match ($user->departement) {
+        'Information Technology' => redirect()->route('admin.dashboard'),
         'manager' => redirect()->route('manager.dashboard'),
-        'warehouse' => redirect()->route('warehouse.dashboard'),
-        default => redirect()->route('dashboard'),
+        'Warehouse' => redirect()->route('warehouse.dashboard'),
     };
 }
 
